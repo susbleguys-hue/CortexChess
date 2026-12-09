@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { background: #1e1e1e; color: #d4d4d4; font-family: monospace; margin: 0; padding: 10px; display: flex; flex-direction: column; height: 100vh; box-sizing: border-box; }
+  .header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+  button { background: #333; color: #fff; border: 1px solid #555; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-weight: bold; }
+  button:hover { background: #444; }
+  button.copy { background: #4ade80; color: #000; border: none; }
+  button.copy:hover { background: #22c55e; }
+  #logs { flex: 1; overflow-y: auto; white-space: pre-wrap; user-select: text; background: #111; padding: 10px; border-radius: 4px; font-size: 12px; line-height: 1.4; border: 1px solid #333; }
+  .bg { color: #569cd6; }
+  .native { color: #4ec9b0; }
+  .page { color: #ce9178; }
+  .warn { color: #fbbf24; }
+  .err { color: #ef4444; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <button id="clear">Clear</button>
+    </div>
+    <div>
+      <button id="copy" class="copy">Copy All</button>
+    </div>
+  </div>
+  <div id="logs"></div>
+  <script src="logger.js"></script>
+</body>
+</html>
