@@ -20,7 +20,7 @@ Everything lives in a single folder. This makes it incredibly easy to zip, move,
 
 Create a folder (e.g., `C:\PhantomGambit\`) and ensure your files are organized exactly like this:
 
-
+```text
 📁 C:\PhantomGambit\
 ├── 📁 engine\
 │   └── 📄 gm2001.bin              <-- (Your Polyglot opening book)
@@ -36,6 +36,7 @@ Create a folder (e.g., `C:\PhantomGambit\`) and ensure your files are organized 
 ├── 📄 popup.html
 ├── 📄 popup.js
 └── 📄 stockfish.exe               <-- (The engine)
+```
 🛠️ Prerequisites
 Windows OS (Tested on Windows 11)
 
