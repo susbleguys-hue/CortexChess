@@ -20,7 +20,7 @@ Everything lives in a single folder. This makes it incredibly easy to zip, move,
 
 Create a folder (e.g., `C:\PhantomGambit\`) and ensure your files are organized exactly like this:
 
-```text
+
 📁 C:\PhantomGambit\
 ├── 📁 engine\
 │   └── 📄 gm2001.bin              <-- (Your Polyglot opening book)
@@ -49,7 +49,7 @@ Create a single folder at C:\PhantomGambit\ and place all the source files from 
 
 Download the required engine files and place them in the same folder:
 
-Stockfish: Download the latest version from stockfishchess.org/download. Extract and rename the executable to stockfish.exe.
+Stockfish: Download the latest version from stockfishchess.org/download. Extract and rename the executable to stockfish.exe
 
 NNUE Network: Download nn-1a298aa575a0.nnue from the Official Stockfish GitHub.
 
