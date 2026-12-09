@@ -4,6 +4,6 @@
   "path": "your path to bridge.exe",
   "type": "stdio",
   "allowed_origins": [
-    "chrome-extension://your extention id/"
+    "chrome-extension://YOUR_EXTENSION_ID_HERE/"
   ]
 }

@@ -54,8 +54,6 @@ Stockfish: Download the latest version from stockfishchess.org/download.in the f
 
 NNUE Network: Download nn-1a298aa575a0.nnue from [stockfish-networks](https://github.com/official-stockfish/networks/blob/master/nn-1a298aa575a0.nnue) and place into the main folder too(into C:\CortexChess\)
 
-Polyglot opening Book: Download gm2001.bin from [gmcheems-org GitHub](https://github.com/gmcheems-org/free-opening-books/blob/main/books/bin/gm2001.bin) and place it in the engine folder (create a folder named engine and place it in there)
-
 Step 2: Configure the Native Host JSON
 Open com.chess.helper.bridge.json (in your main folder) and verify the paths. You must replace YOUR_EXTENSION_ID_HERE with your actual Extension ID after you load the extension in Step 5.
 ```text
@@ -71,24 +69,10 @@ json
 }
 ```
 Step 3: Register the Native Host (Windows Registry)
+
 Chrome and Brave block native messaging hosts by default unless explicitly allowed.
 
-Open Notepad.
-
-Paste the following code into it:
-
-```text
-Windows Registry Editor Version 5.00
-
-[HKEY_CURRENT_USER\Software\BraveSoftware\Brave-Browser\NativeMessagingHosts\com.chess.helper.bridge]
-@="C:\\CortexChess\\com.chess.helper.bridge.json"
-
-[HKEY_CURRENT_USER\Software\Google\Chrome\NativeMessagingHosts\com.chess.helper.bridge]
-@="C:\\CortexChess\\com.chess.helper.bridge.json"
-```
-Save the file as fix.reg inside C:\CortexChess\.
-
-Double-click fix.reg and click Yes to add it to your registry.
+open main folder and double click or run the fix.reg file it will ask yes or no just press yes
 
 Step 4: Build the Python Bridge
 Open Command Prompt (cmd) and install PyInstaller:

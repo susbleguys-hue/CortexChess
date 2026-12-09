@@ -1,0 +1,7 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\BraveSoftware\Brave-Browser\NativeMessagingHosts\com.chess.helper.bridge]
+@="C:\\CortexChess\\com.chess.helper.bridge.json"
+
+[HKEY_CURRENT_USER\Software\Google\Chrome\NativeMessagingHosts\com.chess.helper.bridge]
+@="C:\\CortexChess\\com.chess.helper.bridge.json"
