@@ -8,7 +8,6 @@ dist/
 # Binaries (Do not upload 100MB+ executables to GitHub)
 *.exe
 *.nnue
-*.bin
 
 # Logs
 *.log
