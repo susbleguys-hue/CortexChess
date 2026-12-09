@@ -50,31 +50,11 @@ Create a single folder at C:\CortexChess\ and place all the source files from th
 
 Download the required engine files and place them in the same folder:
 
-Stockfish: Download the latest version from stockfishchess.org/download.in the folder you download will be a file named something like stockfish-windows-x86-64-universal.exe rename it to stockfish.exe and place it in the main folder C:\CortexChess\
+Stockfish: Download the latest version from [official-stockfish](stockfishchess.org/download) .in the folder you download will be a file named something like stockfish-windows-x86-64-universal.exe rename it to stockfish.exe and place it in the main folder C:\CortexChess\
 
 NNUE Network: Download nn-1a298aa575a0.nnue from [stockfish-networks](https://github.com/official-stockfish/networks/blob/master/nn-1a298aa575a0.nnue) and place into the main folder too(into C:\CortexChess\)
 
-Step 2: Configure the Native Host JSON
-Open com.chess.helper.bridge.json (in your main folder) and verify the paths. You must replace YOUR_EXTENSION_ID_HERE with your actual Extension ID after you load the extension in Step 5.
-```text
-json
-{
-  "name": "com.chess.helper.bridge",
-  "description": "Native Stockfish Bridge",
-  "path": "C:\\CortexChess\\bridge.exe",
-  "type": "stdio",
-  "allowed_origins": [
-    "chrome-extension://YOUR_EXTENSION_ID_HERE/"
-  ]
-}
-```
-Step 3: Register the Native Host (Windows Registry)
-
-Chrome and Brave block native messaging hosts by default unless explicitly allowed.
-
-open main folder and double click or run the fix.reg file it will ask yes or no just press yes
-
-Step 4: Build the Python Bridge
+Step 2: Build the Python Bridge
 Open Command Prompt (cmd) and install PyInstaller:
 ```text
 pip install pyinstaller
@@ -85,7 +65,27 @@ python -m PyInstaller --onefile --noconsole --name bridge --clean bridge.py
 ```
 Copy the newly generated bridge.exe from the dist folder and move it into your main C:\CortexChess\ folder (next to bridge.py and stockfish.exe).
 
-Step 5: Load the Extension
+Step 3: Configure the Native Host JSON
+Open com.chess.helper.bridge.json (in your main folder) and verify the paths. You must replace YOUR_EXTENSION_ID_HERE with your actual Extension ID after you load the extension in Step 5.
+```text
+json
+{
+  "name": "com.chess.helper.bridge",
+  "description": "Native Stockfish Bridge",
+  "path": "PATH_TO_YOUR_BRIDGE.EXE",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://YOUR_EXTENSION_ID_HERE/" 
+  ]
+}
+```
+Step 4: Register the Native Host (Windows Registry)
+
+Chrome and Brave block native messaging hosts by default unless explicitly allowed.
+
+open main folder and double click or run the fix.reg file it will ask yes or no just press yes
+
+Step 6: Load the Extension
 Open Brave (brave://extensions) or Chrome (chrome://extensions).
 
 Enable Developer Mode in the top right corner.
