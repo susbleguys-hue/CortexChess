@@ -40,3 +40,40 @@ Create `com.chess.helper.bridge.json` inside `C:\StockfishBridge\` and edit the 
     "chrome-extension://YOUR_EXTENSION_ID_HERE/"
   ]
 }
+Step 3: Register the Native Host (Windows Registry)
+Open Notepad, paste the following, and save it as fix.reg. Double-click it to add it to your registry:
+
+registry
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\BraveSoftware\Brave-Browser\NativeMessagingHosts\com.chess.helper.bridge]
+@="C:\\StockfishBridge\\com.chess.helper.bridge.json"
+
+[HKEY_CURRENT_USER\Software\Google\Chrome\NativeMessagingHosts\com.chess.helper.bridge]
+@="C:\\StockfishBridge\\com.chess.helper.bridge.json"
+Step 4: Build the Python Bridge
+Install PyInstaller: pip install pyinstaller
+
+In the folder containing bridge.py, run:
+
+bat
+python -m PyInstaller --onefile --noconsole --name bridge --clean bridge.py
+Copy the generated bridge.exe from the dist folder into C:\StockfishBridge\.
+
+Step 5: Load the Extension
+Open Brave or Chrome and go to brave://extensions or chrome://extensions.
+
+Enable Developer Mode (top right).
+
+Click Load unpacked and select the C:\ChessExtension folder.
+
+Copy your new Extension ID and update the JSON file from Step 2 if you haven't already.
+
+🔧 Troubleshooting
+If the engine isn't connecting, check the logs:
+
+C:\StockfishBridge\bridge.log (Shows native host connection and Python errors)
+
+C:\StockfishBridge\stockfish.err.log (Shows Stockfish engine crashes)
+
+Open the extension popup and click Open Log Console to see real-time browser-to-engine communication.
