@@ -99,7 +99,6 @@ pip install pyinstaller
 ```
 Navigate to your C:\PhantomGambit\ folder and compile the Python script:
 ```text
-bat
 python -m PyInstaller --onefile --noconsole --name bridge --clean bridge.py
 ```
 Copy the newly generated bridge.exe from the dist folder and move it into your main C:\PhantomGambit\ folder (next to bridge.py and stockfish.exe).
