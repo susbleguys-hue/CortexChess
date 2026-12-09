@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Chess Helper Native",
+  "version": "0.6.0",
+  "description": "Native Stockfish.",
+  "permissions": ["activeTab", "scripting", "storage", "nativeMessaging"],
+  "host_permissions": ["https://lichess.org/*", "https://www.chess.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://lichess.org/*", "https://www.chess.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["engine/gm2001.bin", "logger.html"],
+      "matches": ["https://lichess.org/*", "https://www.chess.com/*"]
+    }
+  ],
+  "commands": {
+    "suggest_now": {
+      "suggested_key": { "default": "Alt+S" },
+      "description": "Trigger Suggest Now"
+    }
+  },
+  "action": { "default_popup": "popup.html" }
+}
