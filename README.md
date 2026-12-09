@@ -1,79 +1,123 @@
-# PhantomGambit (or Native Chess Bridge)
+# PhantomGambit
 
 A lightning-fast, self-healing Native Messaging bridge that connects Lichess and Chess.com directly to your local Stockfish engine. 
 
-This extension bypasses browser limitations to run a full local Stockfish binary, providing instant best moves, Polyglot opening book support, and deep tactical analysis.
+This browser extension bypasses web limitations to run a full local Stockfish binary, providing instant best moves, Polyglot opening book support, and deep tactical analysis.
 
 ## ✨ Features
 - **Native Speed:** Runs `stockfish.exe` directly on your OS via a Python bridge.
 - **Self-Healing Engine:** If Windows or Antivirus kills the engine, the bridge instantly detects it and restarts it in milliseconds.
 - **Smart Safe Mode:** If the engine crashes repeatedly, it automatically lowers Threads and Hash to stabilize itself.
 - **Ponder Support:** Calculates the opponent's best reply while you wait, hitting `ponderhit` instantly when they move.
-- **Polyglot Opening Book:** Reads `.bin` books (like `gm2001.bin`) instantly without using CPU.
-- **Custom Log Window:** A built-in console UI to see exactly what the engine is thinking.
+- **Polyglot Opening Book:** Reads `.bin` books instantly without using CPU.
+- **Custom Log Window:** A built-in UI to see exactly what the engine and bridge are doing in real-time.
 
-## 🛠️ Prerequisites
-- Windows OS (Tested on Windows 11)
-- Python 3.10+ installed
-- [Stockfish Engine](https://stockfishchess.org/download/) (`stockfish.exe`)
-- Stockfish NNUE file (e.g., `nn-1a298aa575a0.nnue`)
-- A Polyglot opening book (e.g., `gm2001.bin`)
+---
 
-## 🚀 Installation Guide
+## 📂 Project Structure (File Tree)
 
-### Step 1: Setup the Engine Folder
-Create a folder at `C:\StockfishBridge\` and place the following files inside it:
-- `stockfish.exe`
-- `nn-1a298aa575a0.nnue` (The neural network)
-- `engine/gm2001.bin` (Put the book in an `engine` subfolder)
-- `com.chess.helper.bridge.json` (See config below)
+Everything lives in a single folder. This makes it incredibly easy to zip, move, or back up. 
 
-### Step 2: Configure the Native Host JSON
-Create `com.chess.helper.bridge.json` inside `C:\StockfishBridge\` and edit the extension ID to match yours:
-```json
+Create a folder (e.g., `C:\PhantomGambit\`) and ensure your files are organized exactly like this:
+
+```text
+📁 C:\PhantomGambit\
+├── 📁 engine\
+│   └── 📄 gm2001.bin              <-- (Your Polyglot opening book)
+├── 📄 background.js
+├── 📄 bridge.exe                  <-- (Compiled from bridge.py)
+├── 📄 bridge.py                   <-- (The Python source code)
+├── 📄 com.chess.helper.bridge.json
+├── 📄 content.js
+├── 📄 logger.html
+├── 📄 logger.js
+├── 📄 manifest.json
+├── 📄 nn-1a298aa575a0.nnue        <-- (The NNUE neural network)
+├── 📄 popup.html
+├── 📄 popup.js
+└── 📄 stockfish.exe               <-- (The engine)
+🛠️ Prerequisites
+Windows OS (Tested on Windows 11)
+
+Python 3.10+ installed
+
+Brave Browser or Google Chrome
+
+🚀 Installation Guide
+Step 1: Setup the Folder & Download Files
+Create a single folder at C:\PhantomGambit\ and place all the source files from this repository inside it.
+
+Download the required engine files and place them in the same folder:
+
+Stockfish: Download the latest version from stockfishchess.org/download. Extract and rename the executable to stockfish.exe.
+
+NNUE Network: Download nn-1a298aa575a0.nnue from the Official Stockfish GitHub.
+
+Create a folder named engine inside C:\PhantomGambit\ and place your opening book there:
+
+Polyglot Book: Download gm2001.bin from gmcheems-org GitHub and place it in the engine folder.
+
+Step 2: Configure the Native Host JSON
+Open com.chess.helper.bridge.json (in your main folder) and verify the paths. You must replace YOUR_EXTENSION_ID_HERE with your actual Extension ID after you load the extension in Step 5.
+
+json
 {
   "name": "com.chess.helper.bridge",
   "description": "Native Stockfish Bridge",
-  "path": "C:\\StockfishBridge\\bridge.exe",
+  "path": "C:\\PhantomGambit\\bridge.exe",
   "type": "stdio",
   "allowed_origins": [
     "chrome-extension://YOUR_EXTENSION_ID_HERE/"
   ]
 }
 Step 3: Register the Native Host (Windows Registry)
-Open Notepad, paste the following, and save it as fix.reg. Double-click it to add it to your registry:
+Chrome and Brave block native messaging hosts by default unless explicitly allowed.
+
+Open Notepad.
+
+Paste the following code into it:
 
 registry
 Windows Registry Editor Version 5.00
 
 [HKEY_CURRENT_USER\Software\BraveSoftware\Brave-Browser\NativeMessagingHosts\com.chess.helper.bridge]
-@="C:\\StockfishBridge\\com.chess.helper.bridge.json"
+@="C:\\PhantomGambit\\com.chess.helper.bridge.json"
 
 [HKEY_CURRENT_USER\Software\Google\Chrome\NativeMessagingHosts\com.chess.helper.bridge]
-@="C:\\StockfishBridge\\com.chess.helper.bridge.json"
-Step 4: Build the Python Bridge
-Install PyInstaller: pip install pyinstaller
+@="C:\\PhantomGambit\\com.chess.helper.bridge.json"
+Save the file as fix.reg inside C:\PhantomGambit\.
 
-In the folder containing bridge.py, run:
+Double-click fix.reg and click Yes to add it to your registry.
+
+Step 4: Build the Python Bridge
+Open Command Prompt (cmd) and install PyInstaller:
+
+bat
+pip install pyinstaller
+Navigate to your C:\PhantomGambit\ folder and compile the Python script:
 
 bat
 python -m PyInstaller --onefile --noconsole --name bridge --clean bridge.py
-Copy the generated bridge.exe from the dist folder into C:\StockfishBridge\.
+Copy the newly generated bridge.exe from the dist folder and move it into your main C:\PhantomGambit\ folder (next to bridge.py and stockfish.exe).
 
 Step 5: Load the Extension
-Open Brave or Chrome and go to brave://extensions or chrome://extensions.
+Open Brave (brave://extensions) or Chrome (chrome://extensions).
 
-Enable Developer Mode (top right).
+Enable Developer Mode in the top right corner.
 
-Click Load unpacked and select the C:\ChessExtension folder.
+Click Load unpacked and select your main C:\PhantomGambit\ folder.
 
-Copy your new Extension ID and update the JSON file from Step 2 if you haven't already.
+Copy the Extension ID that appears on the screen.
 
-🔧 Troubleshooting
-If the engine isn't connecting, check the logs:
+Go back to C:\PhantomGambit\com.chess.helper.bridge.json, paste your Extension ID into the allowed_origins section, and save the file.
 
-C:\StockfishBridge\bridge.log (Shows native host connection and Python errors)
+Restart your browser so it picks up the new JSON configuration.
 
-C:\StockfishBridge\stockfish.err.log (Shows Stockfish engine crashes)
+🔧 Troubleshooting & Logs
+If the engine isn't connecting or calculating moves, check the following logs:
 
-Open the extension popup and click Open Log Console to see real-time browser-to-engine communication.
+bridge.log: Shows native host connection, Python errors, and engine restarts.
+
+stockfish.err.log: Shows Stockfish engine crashes or UCI communication errors.
+
+Extension Console: Right-click the extension popup and select Open Log Console. This shows real-time browser-to-engine communication (Book loads, Ponder hits, etc.).
