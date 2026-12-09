@@ -52,13 +52,9 @@ Download the required engine files and place them in the same folder:
 
 Stockfish: Download the latest version from stockfishchess.org/download.in the folder you download will be a file named something like stockfish-windows-x86-64-universal.exe rename it to stockfish.exe and place it in the main folder C:\CortexChess\
 
-NNUE Network: Download nn-1a298aa575a0.nnue from https://github.com/official-stockfish/networks/blob/master/nn-1a298aa575a0.nnue and place into the main folder too(into C:\CortexChess\)
+NNUE Network: Download nn-1a298aa575a0.nnue from [stockfish-networks](https://github.com/official-stockfish/networks/blob/master/nn-1a298aa575a0.nnue) and place into the main folder too(into C:\CortexChess\)
 
-Polyglot opening Book: Download gm2001.bin from [gmcheems-org GitHub](https://github.com/gmcheems-org/free-opening-books/blob/main/books/bin/gm2001.bin) and place it in the engine folder.
-
-Create a folder named engine inside C:\CortexChess\ and place your opening book there:
-
-Polyglot Book: Download gm2001.bin from gmcheems-org GitHub and place it in the engine folder.
+Polyglot opening Book: Download gm2001.bin from [gmcheems-org GitHub](https://github.com/gmcheems-org/free-opening-books/blob/main/books/bin/gm2001.bin) and place it in the engine folder (create a folder named engine and place it in there)
 
 Step 2: Configure the Native Host JSON
 Open com.chess.helper.bridge.json (in your main folder) and verify the paths. You must replace YOUR_EXTENSION_ID_HERE with your actual Extension ID after you load the extension in Step 5.
