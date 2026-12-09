@@ -60,7 +60,7 @@ Polyglot Book: Download gm2001.bin from gmcheems-org GitHub and place it in the 
 
 Step 2: Configure the Native Host JSON
 Open com.chess.helper.bridge.json (in your main folder) and verify the paths. You must replace YOUR_EXTENSION_ID_HERE with your actual Extension ID after you load the extension in Step 5.
-
+```text
 json
 {
   "name": "com.chess.helper.bridge",
@@ -71,6 +71,7 @@ json
     "chrome-extension://YOUR_EXTENSION_ID_HERE/"
   ]
 }
+```
 Step 3: Register the Native Host (Windows Registry)
 Chrome and Brave block native messaging hosts by default unless explicitly allowed.
 
@@ -78,7 +79,7 @@ Open Notepad.
 
 Paste the following code into it:
 
-registry
+```text
 Windows Registry Editor Version 5.00
 
 [HKEY_CURRENT_USER\Software\BraveSoftware\Brave-Browser\NativeMessagingHosts\com.chess.helper.bridge]
@@ -86,19 +87,21 @@ Windows Registry Editor Version 5.00
 
 [HKEY_CURRENT_USER\Software\Google\Chrome\NativeMessagingHosts\com.chess.helper.bridge]
 @="C:\\PhantomGambit\\com.chess.helper.bridge.json"
+```
 Save the file as fix.reg inside C:\PhantomGambit\.
 
 Double-click fix.reg and click Yes to add it to your registry.
 
 Step 4: Build the Python Bridge
 Open Command Prompt (cmd) and install PyInstaller:
-
-bat
+```text
 pip install pyinstaller
+```
 Navigate to your C:\PhantomGambit\ folder and compile the Python script:
-
+```text
 bat
 python -m PyInstaller --onefile --noconsole --name bridge --clean bridge.py
+```
 Copy the newly generated bridge.exe from the dist folder and move it into your main C:\PhantomGambit\ folder (next to bridge.py and stockfish.exe).
 
 Step 5: Load the Extension
