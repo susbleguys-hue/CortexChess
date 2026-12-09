@@ -1,4 +1,4 @@
-# PhantomGambit
+# CortexChess
 
 A lightning-fast, self-healing Native Messaging bridge that connects Lichess and Chess.com directly to your local Stockfish engine. 
 
@@ -18,10 +18,10 @@ This browser extension bypasses web limitations to run a full local Stockfish bi
 
 Everything lives in a single folder. This makes it incredibly easy to zip, move, or back up. 
 
-Create a folder (e.g., `C:\PhantomGambit\`) and ensure your files are organized exactly like this:
+Create a folder (e.g., `C:\CortexChess\`) and ensure your files are organized exactly like this:
 
 ```text
-📁 C:\PhantomGambit\
+📁 C:\CortexChess\
 ├── 📁 engine\
 │   └── 📄 gm2001.bin              <-- (Your Polyglot opening book)
 ├── 📄 background.js
@@ -46,7 +46,7 @@ Brave Browser or Google Chrome
 
 🚀 Installation Guide
 Step 1: Setup the Folder & Download Files
-Create a single folder at C:\PhantomGambit\ and place all the source files from this repository inside it.
+Create a single folder at C:\CortexChess\ and place all the source files from this repository inside it.
 
 Download the required engine files and place them in the same folder:
 
@@ -54,7 +54,7 @@ Stockfish: Download the latest version from stockfishchess.org/download. Extract
 
 NNUE Network: Download nn-1a298aa575a0.nnue from the Official Stockfish GitHub.
 
-Create a folder named engine inside C:\PhantomGambit\ and place your opening book there:
+Create a folder named engine inside C:\CortexChess\ and place your opening book there:
 
 Polyglot Book: Download gm2001.bin from gmcheems-org GitHub and place it in the engine folder.
 
@@ -65,7 +65,7 @@ json
 {
   "name": "com.chess.helper.bridge",
   "description": "Native Stockfish Bridge",
-  "path": "C:\\PhantomGambit\\bridge.exe",
+  "path": "C:\\CortexChess\\bridge.exe",
   "type": "stdio",
   "allowed_origins": [
     "chrome-extension://YOUR_EXTENSION_ID_HERE/"
@@ -83,12 +83,12 @@ Paste the following code into it:
 Windows Registry Editor Version 5.00
 
 [HKEY_CURRENT_USER\Software\BraveSoftware\Brave-Browser\NativeMessagingHosts\com.chess.helper.bridge]
-@="C:\\PhantomGambit\\com.chess.helper.bridge.json"
+@="C:\\CortexChess\\com.chess.helper.bridge.json"
 
 [HKEY_CURRENT_USER\Software\Google\Chrome\NativeMessagingHosts\com.chess.helper.bridge]
-@="C:\\PhantomGambit\\com.chess.helper.bridge.json"
+@="C:\\CortexChess\\com.chess.helper.bridge.json"
 ```
-Save the file as fix.reg inside C:\PhantomGambit\.
+Save the file as fix.reg inside C:\CortexChess\.
 
 Double-click fix.reg and click Yes to add it to your registry.
 
@@ -97,22 +97,22 @@ Open Command Prompt (cmd) and install PyInstaller:
 ```text
 pip install pyinstaller
 ```
-Navigate to your C:\PhantomGambit\ folder and compile the Python script:
+Navigate to your C:\CortexChess\ folder and compile the Python script:
 ```text
 python -m PyInstaller --onefile --noconsole --name bridge --clean bridge.py
 ```
-Copy the newly generated bridge.exe from the dist folder and move it into your main C:\PhantomGambit\ folder (next to bridge.py and stockfish.exe).
+Copy the newly generated bridge.exe from the dist folder and move it into your main C:\CortexChess\ folder (next to bridge.py and stockfish.exe).
 
 Step 5: Load the Extension
 Open Brave (brave://extensions) or Chrome (chrome://extensions).
 
 Enable Developer Mode in the top right corner.
 
-Click Load unpacked and select your main C:\PhantomGambit\ folder.
+Click Load unpacked and select your main C:\CortexChess\ folder.
 
 Copy the Extension ID that appears on the screen.
 
-Go back to C:\PhantomGambit\com.chess.helper.bridge.json, paste your Extension ID into the allowed_origins section, and save the file.
+Go back to C:\CortexChess\com.chess.helper.bridge.json, paste your Extension ID into the allowed_origins section, and save the file.
 
 Restart your browser so it picks up the new JSON configuration.
 
